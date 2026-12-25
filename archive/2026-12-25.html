@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Briefing — xAI · Grok · Grok Bot — December 11–25, 2026</title>
+<style>
+  /* Style guide v1.2 (9 Nov 2026): larger type, darker text, WCAG AA minimum, AAA for body text */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f4f4f0;
+    color: #1a1a1a;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .container { max-width: 800px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* ── MASTHEAD ── */
+  .masthead { background: #1a1a2e; color: #ffffff; padding: 38px 40px 34px; margin-bottom: 0; }
+  .masthead-inner { max-width: 800px; margin: 0 auto; }
+  .masthead-label {
+    font-size: 12.5px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: #9db8d9; margin-bottom: 8px;
+  }
+  .masthead h1 { font-size: 30px; font-weight: 800; color: #ffffff; margin-bottom: 8px; letter-spacing: -0.5px; line-height: 1.25; }
+  .masthead-date { font-size: 16px; color: #b4c6d8; line-height: 1.6; }
+
+  /* ── TOP HIGHLIGHTS BAND ── */
+  .highlights-band { background: #16213e; padding: 34px 40px 38px; margin-bottom: 32px; }
+  .highlights-band-inner { max-width: 800px; margin: 0 auto; }
+  .highlights-band h2 {
+    font-size: 13.5px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: #e8a84c; margin-bottom: 22px;
+  }
+  .highlight-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid #243050;
+  }
+  .highlight-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .highlight-num {
+    flex-shrink: 0; width: 30px; height: 30px; background: #e8a84c;
+    color: #16213e; font-size: 13.5px; font-weight: 800; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .highlight-content { min-width: 0; }
+  .highlight-content a { color: #93c5fd; text-decoration: none; font-weight: 600; font-size: 17px; line-height: 1.4; }
+  .highlight-content a:hover { text-decoration: underline; }
+  .highlight-meta { font-size: 13.5px; color: #b4c6d8; margin-top: 4px; line-height: 1.5; }
+  .highlight-desc { font-size: 15.5px; color: #dbe6f1; margin-top: 6px; line-height: 1.6; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 12.5px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: #2f4a6d; margin: 38px 0 14px;
+    padding-bottom: 8px; border-bottom: 2px solid #1a1a2e;
+  }
+
+  /* ── SOURCE CARD ── */
+  .source-card {
+    background: #ffffff; border-radius: 8px; margin-bottom: 16px;
+    overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border: 1px solid #e5e5e0;
+    scroll-margin-top: 16px;
+  }
+  .source-card:target { box-shadow: 0 0 0 3px #e8a84c, 0 1px 4px rgba(0,0,0,0.08); }
+  .source-header { padding: 15px 20px 13px; border-bottom: 1px solid #f0f0eb; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .source-icon { font-size: 18px; flex-shrink: 0; }
+  .source-name { font-size: 16px; font-weight: 700; color: #1a1a2e; line-height: 1.4; }
+  .source-platform { font-size: 13.5px; color: #4a4a4a; margin-left: auto; flex-shrink: 0; }
+
+  /* ── ARTICLE ITEMS ── */
+  .article-item { padding: 16px 20px; border-bottom: 1px solid #f5f5f0; position: relative; }
+  .article-item:last-child { border-bottom: none; }
+  .article-item.high-priority { border-left: 3px solid #e8a84c; padding-left: 17px; }
+  .article-title a { color: #1a1a2e; text-decoration: none; font-weight: 600; font-size: 17px; line-height: 1.4; }
+  .article-title a:hover { color: #2563eb; text-decoration: underline; }
+  .article-meta { font-size: 13.5px; color: #4a4a4a; margin: 5px 0 7px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.5; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; line-height: 1.5; }
+  .tag-high { background: #fef3cd; color: #8a4b00; }
+  .tag-yt { background: #fee2e2; color: #991b1b; }
+  .tag-blog { background: #e0f2fe; color: #075985; }
+  .tag-de { background: #f3f4f6; color: #374151; }
+  .tag-new { background: #dcfce7; color: #166534; }
+  .article-summary { font-size: 16px; color: #222222; line-height: 1.65; }
+  .article-summary a, .no-content a, .gaps-card a, .flag a { color: #1d4ed8; font-weight: 600; }
+  .flag { font-size: 14.5px; color: #5c4700; background: #fffbe8; border-left: 3px solid #e8a84c; padding: 6px 12px; margin-top: 8px; border-radius: 0 4px 4px 0; line-height: 1.6; }
+  .brief-mentions { padding: 13px 20px 15px; background: #fafaf8; border-top: 1px dashed #e0e0d8; }
+  .brief-mentions-label { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #555555; margin-bottom: 7px; }
+  .brief-mention-item { font-size: 15px; color: #333333; margin-bottom: 6px; line-height: 1.6; }
+  .brief-mention-item:last-child { margin-bottom: 0; }
+  .brief-mention-item a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+  .brief-mention-item a:hover { text-decoration: underline; }
+
+  /* ── NO CONTENT ── */
+  .no-content { padding: 16px 20px; font-size: 16px; color: #4a4a4a; font-style: italic; line-height: 1.65; }
+
+  /* ── WILDCARD CARD ── */
+  .source-card.wildcard { border: 2px dashed #7c9dc4; background: #f8fbff; }
+  .wildcard-label { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: #1a1a2e; color: #b4c6d8; padding: 2px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
+
+  /* ── THEMES (cross-source index) ── */
+  .theme-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 20px 22px; margin-bottom: 16px; }
+  .theme-card h3 { font-size: 16px; font-weight: 700; color: #1e40af; margin-bottom: 8px; line-height: 1.4; }
+  .theme-card p { font-size: 16px; color: #1e3a5f; line-height: 1.65; margin-bottom: 10px; }
+  .theme-sources { font-size: 14px; color: #1e3a5f; padding-top: 9px; border-top: 1px solid #cfe0f5; }
+  .theme-sources .lbl { font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11.5px; color: #1d4ed8; margin-right: 6px; }
+  .theme-sources a {
+    display: inline-block; color: #1e40af; text-decoration: none; font-weight: 600;
+    background: #dbeafe; padding: 3px 10px; border-radius: 12px; margin: 3px 5px 3px 0;
+  }
+  .theme-sources a:hover { background: #2563eb; color: #fff; }
+
+  /* ── RELEVANCE NOTE ── */
+  .catchup-card { background: #f5f0ff; border: 1px solid #ddd0f7; border-radius: 8px; padding: 20px 22px; margin-bottom: 24px; }
+  .catchup-card h3 { font-size: 14.5px; font-weight: 700; color: #5b21b6; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .catchup-card p { font-size: 16px; color: #3f2560; line-height: 1.65; margin-bottom: 12px; }
+  .catchup-card p:last-child { margin-bottom: 0; }
+  .catchup-card a { color: #5b21b6; font-weight: 600; }
+  .verdict { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 3px; background: #e9dcff; color: #5b21b6; margin-right: 6px; }
+
+  /* ── GAPS ── */
+  .gaps-card { background: #fff9f0; border: 1px solid #f0d080; border-radius: 8px; padding: 20px 22px; font-size: 16px; color: #333333; line-height: 1.65; }
+  .gaps-card h3 { font-size: 14.5px; font-weight: 700; color: #6b4a00; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .gap-item { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #f0e0c0; }
+  .gap-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  /* ── [NEW] additions per style guide v1.1, recoloured in v1.2 ── */
+  .tag-x { background: #f3f4f6; color: #111827; }
+  .tag-docs { background: #ede9fe; color: #5b21b6; }
+  .tag-changelog { background: #e0f2fe; color: #075985; }
+  .highlight-desc a { font-size: inherit; }
+
+  @media (max-width: 600px) {
+    .masthead { padding: 26px 18px 22px; }
+    .highlights-band { padding: 24px 18px 26px; margin-bottom: 24px; }
+    .masthead h1 { font-size: 24px; }
+    .masthead-date { font-size: 15px; }
+    .highlight-item { gap: 12px; }
+    .highlight-num { width: 28px; height: 28px; font-size: 13px; }
+    .container { padding: 0 14px 48px; }
+    .source-header, .article-item, .brief-mentions, .no-content { padding-left: 14px; padding-right: 14px; }
+    .article-item.high-priority { padding-left: 11px; }
+    .source-platform { margin-left: 0; width: 100%; }
+    .theme-card, .catchup-card, .gaps-card { padding: 16px 14px; }
+    a, .article-summary, .highlight-desc, .brief-mention-item, .gap-item { overflow-wrap: anywhere; }
+  }
+
+</style>
+</head>
+
+<body>
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-label">AI Briefing · xAI · Grok · Grok Bot</div>
+    <h1>What's new, and how to use it</h1>
+    <div class="masthead-date">December 11–25, 2026 &nbsp;·&nbsp; 10 sources monitored &nbsp;·&nbsp; Generated December 25, 2026, 22:16 (Bangkok, UTC+7)</div>
+  </div>
+</div>
+
+<!-- TOP HIGHLIGHTS -->
+<div class="highlights-band">
+  <div class="highlights-band-inner">
+    <h2>⭐ Top Highlights</h2>
+
+    <div class="highlight-item">
+      <div class="highlight-num">1</div>
+      <div class="highlight-content">
+        <a href="https://x.com/bot/status/2135787541269709288" target="_blank" rel="noopener">Phone calls now reach all 50 US states, Canada and the UK</a>
+        <div class="highlight-meta">𝕏 @bot · Dec 24 (00:20 Bangkok time) · with video · plus the docs page on phone calls</div>
+        <div class="highlight-desc">Edition 4 left phone calls as an open question. Now there's an official answer on reach: @bot says Grok Bot "can now make phone calls in all 50 US states, Canada, and the UK." It can "schedule your reservations, stay on hold for you, and dial using your own phone number." The <a href="https://docs.grok.com/grok-bot/chat-and-collaboration" target="_blank" rel="noopener" style="font-size:inherit;font-weight:600;">docs</a> (updated Dec 22) describe how a call works: before each call the Bot shows who it will call, and you choose <strong>Call</strong> or <strong>Cancel</strong>. During the call you see a live transcript and can choose <strong>Take over</strong>. Afterwards you can read the transcript and play the recording. <em>Assessment:</em> Thailand isn't on the list, so a Bot can't call a business in Thailand. From Bangkok it's useful for calling US, Canadian or UK businesses, for example a hotel or an airline's overseas line. Try a read-only first call: "Call this hotel's UK number and ask whether they have a room on March 3. Don't book anything."</div>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <div class="highlight-num">2</div>
+      <div class="highlight-content">
+        <a href="https://x.com/bot/status/2135511441415491678" target="_blank" rel="noopener">"We've doubled weekly limits for all Grok Bot users through January 4."</a>
+        <div class="highlight-meta">𝕏 @bot · Dec 23 (06:02 Bangkok time) · plus Code Mode for routines (Dec 16 Bangkok time)</div>
+        <div class="highlight-desc">For the holidays, every Grok Bot user's weekly limit is doubled <strong>through January 4</strong>. Separately, @bot said on Dec 16 that routines now use "code mode": routines "run twice as fast" and use "30% fewer tokens on complex tasks" (vendor claims). Matt Palmer adds a practical tip: "If you don't see it yet, ask Grok Bot to upgrade your routines to Code Mode." <em>Assessment:</em> a good two weeks to test a routine you were holding back on, such as a daily reading or research brief. Expect the limit to go back to normal after Jan 4, and keep an eye on which routines use the most.</div>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <div class="highlight-num">3</div>
+      <div class="highlight-content">
+        <a href="https://x.com/bot/status/2135787543794975006" target="_blank" rel="noopener">"Grok Bot can also watch any web page for changes."</a>
+        <div class="highlight-meta">𝕏 @bot · Dec 24 (00:20 Bangkok time) · with video · docs: Routine triggers (Dec 8)</div>
+        <div class="highlight-desc">"Price drops, restocks, open appointments, and more." The <a href="https://docs.grok.com/grok-bot/routine-triggers" target="_blank" rel="noopener" style="font-size:inherit;font-weight:600;">Routine triggers</a> docs explain the limits: a watched web page is checked <strong>no more often than every 15 minutes</strong>, and you can watch <strong>up to 5 web pages</strong> across all your routines. You set it up in your own chat with a personal Bot by telling it what to watch, for example: "Watch this page and tell me when the price drops below 2,000 baht. Don't buy anything." The official <a href="https://www.youtube.com/watch?v=xl8e_5ukUZc" target="_blank" rel="noopener" style="font-size:inherit;font-weight:600;">What's new in Grok Bot #4</a> workshop demos watching a live listing for price drops (32:00). <em>Summary of the workshop from its description and chapters only.</em></div>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <div class="highlight-num">4</div>
+      <div class="highlight-content">
+        <a href="https://x.com/bot/status/2135437161763844393" target="_blank" rel="noopener">"Grok Bot is now in iMessage."</a>
+        <div class="highlight-meta">𝕏 @bot · Dec 23 (01:07 Bangkok time) · with video · no changelog entry or docs page found</div>
+        <div class="highlight-desc">"Text your Bot directly or have it join group chats with your friends." The follow-up post only says to update to the latest version. I found no changelog entry and no docs page for iMessage, so setup steps and limits aren't official yet. Brock Mesarich's Dec 17 roundup already had a chapter "Text your bot in iMessage" (3:20), which suggests it was rolling out before the announcement. <em>Assessment:</em> handy if you use an iPhone, because you can ask your Bot something from Messages. Until the docs explain it, keep anything you send there to requests you'd be happy to see in a group chat.</div>
+      </div>
+    </div>
+
+    <div class="highlight-item">
+      <div class="highlight-num">5</div>
+      <div class="highlight-content">
+        <a href="https://x.com/bot/status/2131436802481467495" target="_blank" rel="noopener">Point and Chat: point a Bot at anything on your screen</a>
+        <div class="highlight-meta">𝕏 @bot · Dec 12 (00:11 Bangkok time) · changelog Dec 11 · Matt Palmer (Dec 16)</div>
+        <div class="highlight-desc">"Select a Slack thread, a table in a sheet, or a day on your calendar and ask Bot about it without switching apps." The follow-up says it's "Available on Mac, Windows, and Linux." The changelog's first line for Dec 11 mentions macOS only, and later entries cover Windows too. Matt Palmer gives the shortcut: <strong>Option+Space on Mac or Alt+Space on Windows</strong>. Since Dec 18 it also works during voice calls, and you can share your screen on a call. <em>Assessment:</em> useful when the thing you want to ask about is already on screen, such as an email or a spreadsheet. Try: point at an email and ask "Summarise this and draft a reply. Don't send anything."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- THEMES -->
+  <div class="section-label">🧭 Themes — who covered what</div>
+
+  <div class="theme-card">
+    <h3>1 · Grok Bot follows you: watch, CarPlay, iMessage</h3>
+    <p>Several updates put Grok Bot where you already are. The <strong>Apple Watch app</strong> arrived on Dec 11 (Bangkok time), with watch face complications such as "Call your Bot". <strong>Apple CarPlay</strong> followed on Dec 19, and <strong>iMessage</strong> on Dec 23. On the desktop, <strong>Point and Chat</strong> lets you point at what's on screen. The official workshop #4 (Dec 23) spends about seven minutes on the Watch app (12:58) and answers audience questions about CarPlay.</p>
+    <p><strong>Assessment:</strong> for everyday use, the Watch and CarPlay are for quick voice requests on the go. Matt Palmer's clip on the iPhone Action button shows a similar shortcut: hold it to start a voice chat.</p>
+    <div class="theme-sources"><span class="lbl">Covered by</span>
+      <a href="#src-bot">𝕏 @bot (Watch, CarPlay, iMessage, Point and Chat)</a>
+      <a href="#src-changelog">🛠️ Changelog (Watch app, Point and Chat)</a>
+      <a href="#src-grok-yt">🎬 @Grok YouTube (workshop #4)</a>
+      <a href="#src-matt-palmer">🎬 Matt Palmer (CarPlay, Action button)</a>
+      <a href="#src-brock">🎬 Brock Mesarich (iMessage, Point and Chat)</a>
+    </div>
+  </div>
+
+  <div class="theme-card">
+    <h3>2 · Errands: restaurants, tickets, money, shopping</h3>
+    <p>The changelog and @bot added a run of everyday errands. <strong>Restaurants</strong> (Dec 12): "Ask your Bot where to eat and it shows restaurant picks with photos, reviews, and availability. Tap Reserve and it books the table for you." <strong>Money</strong> (Dec 13): Spending, Balances and Transactions cards from accounts linked with the Finance connector. <strong>Tickets</strong> (Dec 16): "Ask your Bot for movies, concerts, games, and shows near you," with event cards and one-click buying. On iPhone, a routine that can buy something shows a card where you pick the item, the address and the card, then tap Buy.</p>
+    <p><strong>Assessment:</strong> these are booking and buying features, so the safety rule matters. The docs still say a card saved in Vault "fills in at checkout without a separate approval each time. If you want to approve every payment, don't save the card." Asking for options and booking yourself stays the safest habit: "Find three restaurants near me with a table for two on Saturday at 7 pm. Don't reserve anything."</p>
+    <div class="theme-sources"><span class="lbl">Covered by</span>
+      <a href="#src-changelog">🛠️ Changelog (Dec 12, 13, 15, 16)</a>
+      <a href="#src-bot">𝕏 @bot (restaurants, finance, tickets)</a>
+      <a href="#src-matt-palmer">🎬 Matt Palmer (Dec 15 roundup)</a>
+      <a href="#src-docs">📘 Docs (saved cards)</a>
+    </div>
+  </div>
+
+  <div class="theme-card">
+    <h3>3 · Usage: more room for now, and routines that cost less</h3>
+    <p>@bot announced doubled weekly limits through January 4 (Dec 23). Code Mode (Dec 15–16) is meant to make routines cheaper, and Matt Palmer says you can ask your Bot to upgrade your routines to it. The docs' routines page still gives the standing advice: if your weekly limit runs out faster than you expect, "pause routines you don't need, then ask the Bot to widen schedules and narrow Slack triggers."</p>
+    <p><strong>Assessment:</strong> the doubled limit is temporary. Use it to find out what a new routine costs before Jan 4, then keep only the ones worth it.</p>
+    <div class="theme-sources"><span class="lbl">Covered by</span>
+      <a href="#src-bot">𝕏 @bot (doubled limits, Code Mode)</a>
+      <a href="#src-changelog">🛠️ Changelog (Code Mode, Dec 15)</a>
+      <a href="#src-matt-palmer">🎬 Matt Palmer (Dec 21 roundup)</a>
+      <a href="#src-brock">🎬 Brock Mesarich ("Your usage goes further")</a>
+    </div>
+  </div>
+
+  <div class="theme-card">
+    <h3>4 · A Bot that keeps watch, and updates you can scan</h3>
+    <p>Web page watching (Dec 24) and event-driven routines were the workshop #4 topic (26:51). Matt Palmer's Q&amp;A clips describe the same habit from viewers: letting Grok Bot keep searching for scholarships or reservation cancellations. Jerad Hill, the wildcard, works on the other end: making the Bot's updates easy to read. His "traffic light rule" sorts every update into red, yellow and green, and his morning brief replaced checking five apps.</p>
+    <p><strong>Assessment:</strong> a good pairing. Let a routine watch for the thing you care about, and ask your Bot to mark each item in its report as needs action, worth knowing, or FYI.</p>
+    <div class="theme-sources"><span class="lbl">Covered by</span>
+      <a href="#src-bot">𝕏 @bot (watch any web page)</a>
+      <a href="#src-grok-yt">🎬 @Grok YouTube (workshop #4)</a>
+      <a href="#src-matt-palmer">🎬 Matt Palmer (persistent searches)</a>
+      <a href="#src-wildcard">🔍 Jerad Hill (traffic light, morning brief)</a>
+    </div>
+  </div>
+
+  <!-- RELEVANCE NOTE -->
+  <div class="catchup-card">
+    <h3>What to try next (assessment)</h3>
+    <p><span class="verdict">Try</span>Have a Bot watch one page. In your own chat with a personal Bot, send: "Watch this page [paste the link] and tell me when the price changes. Check no more than every hour. Don't buy anything." The docs say you can watch up to 5 web pages, checked at most every 15 minutes.</p>
+    <p><span class="verdict">Try</span>Use the doubled limit before January 4 to test one new routine, for example: "Every morning at 07:00 Bangkok time, send me a short brief: today's calendar, urgent email, and three things worth knowing. Mark each item red, yellow or green. Don't reply to anything." Then ask: "Upgrade my routines to Code Mode," as Matt Palmer suggests.</p>
+    <p><span class="verdict">Try</span>Make Bot updates easier to scan. Send your main Bot: "From now on, organise every update like a traffic light: red for things I must act on, yellow for things to watch, green for FYI. Keep it short." This is Jerad Hill's rule, in plain words.</p>
+    <p><span class="verdict">Watch</span>Phone calls. Officially they reach the US, Canada and the UK, not Thailand. If you call a business there, remember the Bot shows you who it will call before each call, and you choose Call or Cancel.</p>
+    <p><span class="verdict">Decide</span>Saved cards. The docs still say a saved card fills in at checkout without a separate approval each time. If you want to approve every payment, don't save the card in Vault (Settings → Vault).</p>
+  </div>
+
+
+  <!-- SOURCES -->
+  <div class="section-label">📚 Source by Source</div>
+
+  <!-- 1 XAI NEWS -->
+  <div class="source-card" id="src-xai-news">
+    <div class="source-header">
+      <span class="source-icon">📝</span>
+      <span class="source-name">xAI News (SpaceXSI)</span>
+      <span class="source-platform">x.ai/news, now grok.com/news</span>
+    </div>
+    <div class="no-content">No new Grok Bot article in this window. x.ai/news now redirects to spacexsi.com/news, and the fuller news list is at <a href="https://grok.com/news" target="_blank" rel="noopener">grok.com/news</a>. I checked both on Dec 25. The newest Grok Bot article is "<a href="https://grok.com/news/grok-bot-small-business-connectors" target="_blank" rel="noopener">Introducing Grok Bot connectors for small businesses</a>" (Dec 2), which is before this window. Everything posted between Dec 11 and Dec 25 is about Grok Build, the coding product, or company awards, so I left it out.</div>
+  </div>
+
+  <!-- 2 GROK BOT CHANGELOG -->
+  <div class="source-card" id="src-changelog">
+    <div class="source-header">
+      <span class="source-icon">🛠️</span>
+      <span class="source-name">Grok Bot changelog</span>
+      <span class="source-platform">x.ai/changelog/bot, now grok.com</span>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://x.ai/changelog/bot" target="_blank" rel="noopener">Dec 11–12: Point and Chat, Pages maps, restaurant booking</a></div>
+      <div class="article-meta"><span class="tag tag-changelog">Changelog</span><span class="tag tag-high">High relevance</span> Dec 11 and Dec 12</div>
+      <div class="article-summary"><strong>Point and Chat</strong> (Dec 11) opens from the menu bar or a keyboard shortcut, "so you can point a Bot at anything on your screen and ask or start work in context." <strong>Pages</strong> can include interactive street maps. You can ask a Bot in chat to turn <strong>purchase auto-approve</strong> on or off. On Dec 12, restaurant picks arrived with photos, reviews and availability, and "Tap Reserve and it books the table for you." Also on Dec 11: before saving a routine, a Bot checks the connectors it needs and asks you to connect missing ones, and Settings has a "What's new" row on Android that opens this changelog.</div>
+      <div class="flag">Auto-approve is a setting to be careful with. The Dec 18 entry adds: "With Auto-approve purchases on, an order that matches a product card you saw pays on its own." Leave it off unless you want that.</div>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://x.ai/changelog/bot" target="_blank" rel="noopener">Dec 13–16: finance cards, Code Mode, Apple Watch, tickets, Read aloud</a></div>
+      <div class="article-meta"><span class="tag tag-changelog">Changelog</span><span class="tag tag-high">High relevance</span> Dec 13 to Dec 18</div>
+      <div class="article-summary"><strong>Dec 13:</strong> "Ask your Bot about your money and it answers with Spending, Balances, and Transactions cards from the accounts you linked with the Finance connector." <strong>Dec 14:</strong> routines can start when new mail reaches a connected Outlook account, OneNote can be connected, and personal Bots can learn and keep their own skills, listed in the Library. <strong>Dec 15 (iPhone):</strong> the Apple Watch app, and "Your routines now run in Code Mode … routines finish faster and use fewer tokens on complex tasks." <strong>Dec 16:</strong> event cards for movies, concerts, games and shows, and "can buy tickets in one click." <strong>Dec 18:</strong> a Bot reply's menu offers <strong>Read aloud</strong>. You can give your Bot background to keep, such as a link, a file or text, and remove it later. A Page picture opens full screen when pressed.</div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://x.ai/changelog/bot" target="_blank" rel="noopener">Dec 20: Slack, connecting apps, and "Erase computer"</a></div>
+      <div class="article-meta"><span class="tag tag-changelog">Changelog</span> Dec 20 · newest entry</div>
+      <div class="article-summary">Most of this entry is about Bots in Slack, which matters if you work in Slack: tag @Bot in a thread and your own Bot replies there. Two items apply to everyone. Typing @ and an app's name in the message box also finds apps you haven't connected yet, with a Connect option. <strong>Erase computer</strong> in Settings "wipes your Bot's computer so it starts fresh." Because all your Bots share one computer, treat that as a reset for all of them.</div>
+    </div>
+    <div class="brief-mentions">
+      <div class="brief-mentions-label">Also noted</div>
+      <div class="brief-mention-item">The changelog page says "Updated Dec 20, 2026". Announcements made on X after that, such as iMessage (Dec 23), doubled limits (Dec 23) and web page watching (Dec 24), have no changelog entry yet.</div>
+      <div class="brief-mention-item">Dec 16: "Confirm purchases moves to Settings › Permissions." And when you ask your Bot to turn drafts off or back on, it shows a card, and the setting changes only when you tap it.</div>
+      <div class="brief-mention-item">Left out as team or developer items: building and publishing web apps (Dec 14), Team Bot admin switches, and cloud agents.</div>
+    </div>
+  </div>
+
+  <!-- 3 GROK BOT DOCS -->
+  <div class="source-card" id="src-docs">
+    <div class="source-header">
+      <span class="source-icon">📘</span>
+      <span class="source-name">Grok Bot docs (official how-to)</span>
+      <span class="source-platform">docs.x.ai/grok-bot, now docs.grok.com</span>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://docs.grok.com/grok-bot/chat-and-collaboration" target="_blank" rel="noopener">Message and collaborate: Have a Bot make a phone call</a></div>
+      <div class="article-meta"><span class="tag tag-docs">Docs</span><span class="tag tag-high">High relevance</span> updated Dec 22 · ~15 min read</div>
+      <div class="article-summary">The docs now explain phone calls, which edition 4 found missing. "A Bot can call a business for you, for example to book a table or ask about an order, and tell you how it went. Phone calls are available in some countries … Ask your Bot where it can call." The first time, you agree to calling terms, including that you'll only call businesses and people who have agreed to hear from you. Before each call you choose <strong>Call</strong> or <strong>Cancel</strong>. If the other side asks something the Bot can't answer, a card shows the question and how long you have to respond. Afterwards, the call card holds the transcript and recording. The page also says calls a Bot makes "aren't used to train SpaceXSI's models, whatever your privacy settings."</div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://docs.grok.com/grok-bot/vault" target="_blank" rel="noopener">Vault and secure sign-in</a></div>
+      <div class="article-meta"><span class="tag tag-docs">Docs</span> updated Dec 10 · ~10 min read</div>
+      <div class="article-summary">Dated one day before this window, but it answers part of an old open question. Saved passwords are filled in "by reference, so a Bot doesn't need to read them." For cards it's different: "In chats in the Grok Bot app, a Bot can also see a saved card's number and security code. It types them into a checkout after you tap Pay on the order card." So a saved card is used after you tap Pay, but the Bot can see its details. Vault covers your whole account, and every Bot can use it.</div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://docs.grok.com/grok-bot/pages" target="_blank" rel="noopener">Pages</a></div>
+      <div class="article-meta"><span class="tag tag-docs">Docs</span> updated Dec 7 · ~4 min read · comments and live data</div>
+      <div class="article-summary">Just before the window, but useful with this month's Pages updates. You can change a Page by leaving <strong>a comment on the part you want changed</strong>: "A comment on one chart changes that chart and leaves the rest alone." A Page can also read live data from connected apps when opened, and asks you to choose <strong>Allow live data</strong> or <strong>Keep snapshot</strong>. Matt Palmer's Dec 21 roundup adds that you can roll a Page back to an older version.</div>
+    </div>
+    <div class="brief-mentions">
+      <div class="brief-mentions-label">Also updated (3-item cap)</div>
+      <div class="brief-mention-item"><a href="https://docs.grok.com/grok-bot/routine-triggers" target="_blank" rel="noopener">Routine triggers</a> (Dec 8): web page watching limits, used in highlight 3.</div>
+      <div class="brief-mention-item"><a href="https://docs.grok.com/grok-bot/bots" target="_blank" rel="noopener">Create and manage Bots</a> (Dec 13): deleting a Bot "also deletes any template you shared from the Bot, so that template's link stops working." The memory import is still under Settings → General → Import.</div>
+      <div class="brief-mention-item"><a href="https://docs.grok.com/grok-bot/settings-and-notifications" target="_blank" rel="noopener">Settings and notifications</a> (Dec 16): "Grok Bot manages model selection, so there is no model picker." Custom rules sit under the Auto-review switch in the Bot section of Settings.</div>
+      <div class="brief-mention-item">Also dated in the window: How Grok Bot works and Approvals (Dec 15), Mobile and Troubleshooting (Dec 16), Overview and the Slack page (Dec 17), Apps (Dec 21). The docs moved from docs.x.ai to docs.grok.com; old links redirect.</div>
+    </div>
+  </div>
+
+  <!-- 4 @BOT -->
+  <div class="source-card" id="src-bot">
+    <div class="source-header">
+      <span class="source-icon">𝕏</span>
+      <span class="source-name">Grok Bot (@bot)</span>
+      <span class="source-platform">x.com/bot · official</span>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://x.com/bot/status/2135787541269709288" target="_blank" rel="noopener">Phone calls in all 50 US states, Canada, and the UK</a></div>
+      <div class="article-meta"><span class="tag tag-x">X post</span><span class="tag tag-new">New</span><span class="tag tag-high">High relevance</span> Dec 24 (00:20 Bangkok time) · with video</div>
+      <div class="article-summary">Part of a four-post announcement. The same minute, @bot posted "<a href="https://x.com/bot/status/2135787538702860373" target="_blank" rel="noopener">A few quality-of-life updates to Grok Bot</a>": "Bot is now even more proactive. It looks across your connected tools, finds work to take on for you, and asks before it acts." That matches the docs page <a href="https://docs.grok.com/grok-bot/initiative" target="_blank" rel="noopener">When your Bot takes initiative</a> (Dec 3): the primary Bot "offers first and asks before risky actions", and suggests routines with a Suggested routine card with Add and Dismiss. See highlight 1.</div>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://x.com/bot/status/2135437161763844393" target="_blank" rel="noopener">"Grok Bot is now in iMessage."</a></div>
+      <div class="article-meta"><span class="tag tag-x">X post</span><span class="tag tag-new">New</span><span class="tag tag-high">High relevance</span> Dec 23 (01:07 Bangkok time) · with video</div>
+      <div class="article-summary">"Text your Bot directly or have it join group chats with your friends." See highlight 4. The doubled weekly limits post came the same day, at 06:02 Bangkok time (highlight 2).</div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://x.com/bot/status/2133975379274551591" target="_blank" rel="noopener">"Grok Bot now works with Apple CarPlay."</a></div>
+      <div class="article-meta"><span class="tag tag-x">X post</span><span class="tag tag-new">New</span> Dec 19 (00:19 Bangkok time) · with video</div>
+      <div class="article-summary">One line plus a video, which I didn't watch. The follow-up says to update the mobile app to 1.32.0. Matt Palmer's Dec 21 roundup adds that CarPlay works "along with your phone and your watch."</div>
+    </div>
+    <div class="brief-mentions">
+      <div class="brief-mentions-label">Also posted (3-item cap)</div>
+      <div class="brief-mention-item"><a href="https://x.com/bot/status/2131129663707898296" target="_blank" rel="noopener">"Grok Bot is now on Apple Watch."</a> (Dec 11, 03:51 Bangkok time). The changelog adds watch face complications such as "Call your Bot" and "Active Call".</div>
+      <div class="brief-mention-item"><a href="https://x.com/bot/status/2131436802481467495" target="_blank" rel="noopener">Point Grok Bot at anything on your screen</a> (Dec 12, 00:11 Bangkok time). See highlight 5.</div>
+      <div class="brief-mention-item"><a href="https://x.com/bot/status/2131832930519711874" target="_blank" rel="noopener">Live restaurant availability and one-click reservations</a> (Dec 13, 02:25 Bangkok time); <a href="https://x.com/bot/status/2132211481181856252" target="_blank" rel="noopener">balances, spending and transactions in chat</a> (Dec 14, 03:30 Bangkok time), plus connections to Coinbase, Mercury, Robinhood and more.</div>
+      <div class="brief-mention-item"><a href="https://x.com/bot/status/2132945446033133958" target="_blank" rel="noopener">Code Mode for routines</a> (Dec 16, 04:06 Bangkok time); <a href="https://x.com/bot/status/2133260512884568351" target="_blank" rel="noopener">buy tickets in one click</a> (Dec 17, 00:58 Bangkok time); <a href="https://x.com/bot/status/2133703414232367600" target="_blank" rel="noopener">150+ new connectors this month</a> (Dec 18, 06:18 Bangkok time), including connecting all of Google Workspace or Microsoft 365 in one click.</div>
+      <div class="brief-mention-item"><a href="https://x.com/bot/status/2135075913108783477" target="_blank" rel="noopener">Bots now act like teammates in Slack</a> (Dec 22, 01:12 Bangkok time). Team-focused. The referral offer (Dec 20) says "US only". The apps announcement (Dec 15) is left out as building software.</div>
+    </div>
+  </div>
+
+  <!-- 5 @SPACEXSI -->
+  <div class="source-card" id="src-spacexai">
+    <div class="source-header">
+      <span class="source-icon">𝕏</span>
+      <span class="source-name">SpaceX Super Intelligence (@SpaceXSI, formerly @SpaceXAI)</span>
+      <span class="source-platform">x.com/SpaceXSI · official company account</span>
+    </div>
+    <div class="no-content">No Grok or Grok Bot how-to in this window. I pulled the account's posts through the X API from Dec 11, 00:00 Bangkok time. It posted three times: a comment on a policy proposal (Dec 17), joining the Frontier Model Forum (Dec 22), and a Forrester Wave award for agentic development platforms (Dec 23). None is about using Grok or Grok Bot.</div>
+  </div>
+
+  <!-- 6 @GROK YOUTUBE -->
+  <div class="source-card" id="src-grok-yt">
+    <div class="source-header">
+      <span class="source-icon">🎬</span>
+      <span class="source-name">Grok (official YouTube channel)</span>
+      <span class="source-platform">youtube.com/@grok</span>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=xl8e_5ukUZc" target="_blank" rel="noopener">What's new in Grok Bot #4</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span><span class="tag tag-high">High relevance</span> Dec 23 (22:31 Bangkok time) · 44 min · 12 chapters</div>
+      <div class="article-summary">Presented by two product managers and three engineers at SpaceXSI. The parts most useful to you: <strong>Apple Watch</strong> (12:58), "the voice-first Apple Watch app with a Digital Crown Bot picker, live call transcripts, on-wrist voice and speed controls, watch face complications", and what's next for the Watch (19:33). <strong>Pages</strong> (21:38): inline comments apply "a full round of edits to a Page in one pass", and live Pages pull current data from connected tools. <strong>Event-driven routines and watching the web</strong> (26:51), with a demo of "watching a Notion page and a live listing for price drops" (32:00). The audience questions (36:01) cover web monitoring, Pages, Apple Watch, sharing and CarPlay. The first part, on building web apps (2:03–12:58), is about making software. <em>Summary from the description and chapter titles only.</em> <em>Assessment:</em> start at 26:51 for web watching, then 12:58 if you have an Apple Watch.</div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=_oOeV5erwKo" target="_blank" rel="noopener">Watch the web with Grok Bot and Exa</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span> Dec 16 (03:40 Bangkok time) · 36 min · 12 chapters</div>
+      <div class="article-summary">Akshaya Dinesh (Senior Product Manager, SpaceXSI) with Shyam Kumar of Exa, a web search service. Despite the title, the description is about the Exa plugin for deep web research, not the built-in web page watching. Useful general point: "how connecting at the user level or the Bot level changes who can use them" (4:54). Adding Exa (10:26) is "from Connect apps with one button and an Exa sign-in", and the plugin "includes its own skills". The demos are business research: acquisition monitoring, financial due diligence and recruiting. <em>Summary from the description and chapter titles only.</em></div>
+    </div>
+  </div>
+
+  <!-- 7 MATT PALMER -->
+  <div class="source-card" id="src-matt-palmer">
+    <div class="source-header">
+      <span class="source-icon">🎬</span>
+      <span class="source-name">Matt Palmer</span>
+      <span class="source-platform">youtube.com/@mattpalmer · company staff</span>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=0N6SpnVPwqI" target="_blank" rel="noopener">What's new in Grok Bot - Dec 15, 2026</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span><span class="tag tag-high">High relevance</span> Dec 16 (23:44 Bangkok time) · 8 min · 15 chapters</div>
+      <div class="article-summary">A quick tour of recent updates. Chapters: Apple Watch (0:00), <strong>Point and Chat</strong> (0:33), dinner reservations (1:23), personal finance (2:07), "Pages 2.0 click-to-edit and live data" (2:28), in-chat shopping cart (3:06), "One-card inbox cleanup" (5:38), <strong>"Canada and UK phone calls plus Do Not Call"</strong> (6:12), and flight rules and cancel cards (7:04). His description gives the Point and Chat shortcut: "press Option+Space on Mac or Alt+Space on Windows." <em>Summary from the description and chapter titles only.</em></div>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=XvNEYA0SkZk" target="_blank" rel="noopener">What's new in Grok Bot - Dec 21, 2026</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span><span class="tag tag-high">High relevance</span> Dec 22 (00:55 Bangkok time) · 3 min · 9 chapters</div>
+      <div class="article-summary">Eight updates, each explained in his description. <strong>Code Mode:</strong> "Grok Bot now writes small scripts to run your routines, so complex routines run twice as fast and use 30% fewer tokens. If you don't see it yet, ask Grok Bot to upgrade your routines to Code Mode." <strong>Events and tickets</strong> (1:19). <strong>Outlook, Teams and OneNote</strong> (1:36). <strong>Voice screen sharing</strong> (1:52): "Share your screen on a voice call and use Point &amp; Chat while you talk." <strong>Maps and version history in Pages</strong> (2:17): "roll a Page back to an older version so you never lose your work." <strong>Apple CarPlay</strong> (2:33). <em>Summary from the description and chapter titles only.</em></div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=oYwvd9kkdtk" target="_blank" rel="noopener">Let Grok Bot keep searching for scholarships and reservation cancellations</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span> Dec 22 (06:00 Bangkok time) · 41 sec · clip from the Q&amp;A with Lauren Tan</div>
+      <div class="article-summary">Lauren Tan reads a message from a viewer who "just started a routine to help his daughter search for college scholarships." Her point: "Some problems take persistence and a lot of manual human labor: apartment searching, finding scholarships, finding good deals, getting reservations. If you're clever and abide by the terms of service, you can use Grok Bot for a lot of them." She adds: "I've used Grok Bot to look for reservation cancellations, so I get a ping and slide in at the last minute." <em>Summary from the description, which carries their words.</em></div>
+    </div>
+    <div class="brief-mentions">
+      <div class="brief-mentions-label">Also published (3-item cap)</div>
+      <div class="brief-mention-item"><a href="https://www.youtube.com/watch?v=nWmzDDCZPeo" target="_blank" rel="noopener">Grok Bot sends a daily list of wedding photographers who match your style</a> (Dec 25, 44 sec): give your Bot context, "like a Pinterest board, a Google Doc or a Notion doc", and have it look there every day or week for people who match, "whether it's a photographer or a contractor you need to hire."</div>
+      <div class="brief-mention-item"><a href="https://www.youtube.com/watch?v=d-0g7ZlaZrI" target="_blank" rel="noopener">My Grok Bot sorts the receipts in my email into a spreadsheet</a> (Dec 18, 30 sec): his personal Bot reads receipts from email, categorises them and syncs totals with QuickBooks.</div>
+      <div class="brief-mention-item"><a href="https://www.youtube.com/watch?v=avSK4gLiX2M" target="_blank" rel="noopener">Start Grok Bot from the iPhone Action button</a> (Dec 12, 55 sec): "Bind the iPhone Action button to a Grok Bot shortcut so you can hold it down and start a voice chat on the go."</div>
+      <div class="brief-mention-item">Other short clips from the same Q&amp;A: a truck repair "Master Mechanic" Bot (Dec 14), business cards to a spreadsheet (Dec 21), a coffee shop menu question (Dec 19), and sales or team examples. "<a href="https://www.youtube.com/watch?v=nxi9M5jVTs0" target="_blank" rel="noopener">From Assistant to Software Factory - 3 levels</a>" (Dec 23, 18 min) is mostly about engineering. The clips link to the full <a href="https://www.youtube.com/watch?v=doLKqG8TefU" target="_blank" rel="noopener">Q&amp;A with Lauren Tan</a>, which was published Nov 20.</div>
+    </div>
+  </div>
+
+  <!-- 8 BROCK MESARICH -->
+  <div class="source-card" id="src-brock">
+    <div class="source-header">
+      <span class="source-icon">🎬</span>
+      <span class="source-name">Brock Mesarich (AI for Non Techies)</span>
+      <span class="source-platform">youtube.com/@brockmesarich</span>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=Bj709mK0SNM" target="_blank" rel="noopener">Grok Bot Just Got 13 NEW Updates (Explained in 7 mins)</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span><span class="tag tag-high">High relevance</span> Dec 17 (22:32 Bangkok time) · 7 min · 9 chapters</div>
+      <div class="article-summary">His description promises "five big new updates along with eight smaller ones", and "what's new, what's still rolling out, and which ones are worth trying first." Chapters: Build and deploy an app (0:12), "Your usage goes further" (1:14), "The model picker" (1:58), Point and Chat (2:38), <strong>"Text your bot in iMessage" (3:20)</strong>, "Grok Bot in your Tesla" (3:55), "Edit a Page with comments" (4:46) and smaller updates (5:43). <em>Summary from the description and chapter titles only.</em></div>
+      <div class="flag">Two chapters aren't confirmed by official sources I checked. The docs' Settings page says "Grok Bot manages model selection, so there is no model picker." I found no official Grok Bot changelog entry or @bot post about Tesla in this window. Treat both as unverified.</div>
+    </div>
+    <div class="brief-mentions">
+      <div class="brief-mentions-label">Also checked</div>
+      <div class="brief-mention-item">This is his only Grok Bot video in the window. His other uploads and Shorts are about other companies' tools. His previous Grok Bot videos, "The FASTEST Grok Bot Course for Normal People" (Dec 5) and "Grok Bot Just Got 4 MAJOR Updates" (Dec 3), are before this window.</div>
+    </div>
+  </div>
+
+  <!-- 9 WES ROTH -->
+  <div class="source-card" id="src-wes">
+    <div class="source-header">
+      <span class="source-icon">🎬</span>
+      <span class="source-name">Wes Roth</span>
+      <span class="source-platform">youtube.com/@WesRoth</span>
+    </div>
+    <div class="no-content">No Grok or Grok Bot how-to in this window. He uploaded six videos (Dec 12–22). "<a href="https://www.youtube.com/watch?v=9Vebs9oBbqs" target="_blank" rel="noopener">OpenAI's Skydive is WILD...</a>" (Dec 15, 31 min) has a chapter "Grok Bot (Sponsor)" at 5:49, and its description says "This video is sponsored by SpaceX Super Intelligence", so that part is a paid sponsor segment, not a how-to. "Model 7 is out of control..." (Dec 19) mentions Grok somewhere in its video data, but YouTube refused to load the full page when I re-checked it, so I couldn't read its description or chapters. The other four don't mention Grok. No video was watched.</div>
+  </div>
+
+  <!-- 10 WILDCARD -->
+  <div class="section-label">🔍 Wildcard Slot (#10)</div>
+  <div class="source-card wildcard" id="src-wildcard">
+    <div class="source-header">
+      <span class="source-icon">🔍</span>
+      <span class="source-name">Jerad Hill<span class="wildcard-label">Wildcard · week 2</span></span>
+      <span class="source-platform">youtube.com/@jeradhill</span>
+    </div>
+    <div class="article-item high-priority">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=oz2WDhc8gbs" target="_blank" rel="noopener">The Traffic Light Rule That Fixed My Grok Bot Updates</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span><span class="tag tag-high">High relevance</span> Dec 11 · 4 min · 9 chapters</div>
+      <div class="article-summary">"If your assistant bot sends you walls of text, the important things get buried. I was doing it wrong at the beginning too, until I asked my executive assistant in Grok Bot to organize every update like a traffic light: red, yellow and green." Chapters: "Before: walls of text" (1:04), "Green, yellow and red" (2:07), "How I read an update now" (3:03) and "The time it saves" (3:19). <em>Summary from the description and chapter titles only.</em> <em>Assessment:</em> a small instruction that makes daily briefs much easier to read. See the action card.</div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=7_bqlDsCHjs" target="_blank" rel="noopener">The Grok Bot Morning Brief That Replaced 5 Apps</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span> Dec 13 · 4 min · 10 chapters</div>
+      <div class="article-summary">"I used to start my day checking five different applications: email, my calendar, my task manager, direct messages on social media, and then how my posts had done over the last 24 hours. Now I don't do any of those things. I simply get an update from my executive assistant in Grok Bot." Chapters: "Traffic light priorities for email" (0:44), "Calendar and travel time" (1:34), "My three priority items" (2:04), "Keeping the morning brief short" (2:27), "Midday and closing briefs" (2:36) and "Build your own morning brief" (3:36). <em>Summary from the description and chapter titles only.</em></div>
+    </div>
+    <div class="article-item">
+      <div class="article-title"><a href="https://www.youtube.com/watch?v=R660z5Xq3AU" target="_blank" rel="noopener">The First AI Assistant I'd Set Up in Grok Bot</a></div>
+      <div class="article-meta"><span class="tag tag-yt">YouTube</span> Dec 14 · 5 min · 8 chapters</div>
+      <div class="article-summary">"If I had to start all over again, the first bot that I would set up would be the executive assistant." Chapters: "Chief of staff vs executive assistant" (0:18), "My morning brief" (1:20), "Calling my assistant from the car" (1:34), "Midday updates" (2:39) and "Why I'd start here" (4:04). <em>Summary from the description and chapter titles only.</em></div>
+    </div>
+    <div class="brief-mentions">
+      <div class="brief-mentions-label">Also published, and where to find him</div>
+      <div class="brief-mention-item"><a href="https://www.youtube.com/watch?v=VnqqwYEmcbo" target="_blank" rel="noopener">I Stopped Taking Notes in Meetings. Granola and Grok Bot Do It Now</a> (Dec 12, 10 min): meeting notes flow "From Granola to Grok Bot to Notion" (4:30).</div>
+      <div class="brief-mention-item"><a href="https://www.youtube.com/watch?v=3TFu8Y0ZzNE" target="_blank" rel="noopener">How Grok Bot and Claude Duet Stopped My Follow-Ups From Slipping</a> (Dec 23, 5 min): follow-ups that get buried in email. Chapters include "I still write every reply" (1:08), "Every email gets a status" (1:20) and "Drafted replies" (2:59). Part of it covers another company's assistant.</div>
+      <div class="brief-mention-item"><strong>Channel note:</strong> his Grok Bot videos in December are on his main channel, <a href="https://www.youtube.com/@jeradhill" target="_blank" rel="noopener">youtube.com/@jeradhill</a>, where he posted a video every day in December. The channel listed in edition 4, @howiusethis, posted only gadget reviews in this window.</div>
+      <div class="brief-mention-item"><strong>Why keep him:</strong> he kept posting about everyday personal use of Grok Bot, with no code. Some December videos compare it with another assistant or focus on that assistant, and those are left out. His descriptions link a free "AI Kit" of setup prompts. <strong>Promotion decision:</strong> he isn't permanent, because a wildcard can become permanent only if a permanent source is dropped. That's your call.</div>
+    </div>
+  </div>
+
+  <!-- GAPS -->
+  <div class="section-label">⚠️ Gaps &amp; Coverage</div>
+  <div class="gaps-card">
+    <h3>What was checked, and what wasn't</h3>
+    <div class="gap-item"><strong>Window boundary.</strong> This edition covers Dec 11, 00:00 to Dec 25, 2026 (Bangkok time), about 15 days including today, as you asked for the last 10 to 14 days. The previous edition ended on Nov 9, so <strong>Nov 10 to Dec 10 isn't covered by any edition</strong>. A few items from just before Dec 11 are mentioned only where they explain something in this window.</div>
+    <div class="gap-item"><strong>Addresses changed.</strong> Since edition 4, several official sites moved: x.ai/news redirects to spacexsi.com/news, the full news list is at grok.com/news, the changelog is served from grok.com, and the docs moved from docs.x.ai to docs.grok.com. Old links redirect, and the links in this edition go to the pages I read.</div>
+    <div class="gap-item"><strong>Method.</strong> I read the news pages, the full changelog, and the docs sitemap, and compared docs pages with the copies saved for edition 4 where I had them. @bot's and @SpaceXSI's posts came from the X API, including @bot's own follow-up posts. For YouTube I used each channel's feed and video list, plus each video's page for its date, length, description and chapters.</div>
+    <div class="gap-item"><strong>No video was watched.</strong> No video was watched and no transcripts were read. Every video summary comes from the title, description and chapter list, and each card says so. Videos attached to @bot's posts weren't watched either.</div>
+    <div class="gap-item"><strong>Silent sources.</strong> xAI News: no Grok Bot article since Dec 2. @SpaceXSI: three posts, none about using Grok Bot. Wes Roth: no Grok how-to; one sponsored segment.</div>
+    <div class="gap-item"><strong>Open questions and unverified claims:</strong> (1) <strong>iMessage.</strong> Announced on X only. No changelog entry or docs page found, so setup and limits are unknown. (2) <strong>Phone calls.</strong> @bot names the US, Canada and the UK. The docs say "some countries" and "Ask your Bot where it can call." Thailand isn't mentioned. (3) <strong>Saved cards.</strong> The approvals docs still say a saved card fills in "without a separate approval each time". The Vault page says the Bot types the card in "after you tap Pay on the order card", and that the Bot can see the card's number and security code. Not tested. (4) <strong>Brock's "model picker" and "Grok Bot in your Tesla".</strong> Not confirmed officially; the docs say there is no model picker. (5) <strong>Doubled limits.</strong> @bot says "through January 4" without a time zone. (6) <strong>Point and Chat platforms.</strong> The Dec 11 changelog line says macOS; @bot's follow-up says Mac, Windows and Linux.</div>
+    <div class="gap-item"><strong>Vendor claims.</strong> Code Mode's "twice as fast" and "30% fewer tokens" are the company's own figures. The @Grok workshops and Matt Palmer's videos are the company presenting its own product.</div>
+    <div class="gap-item"><strong>Sponsorship and links.</strong> Wes Roth's Dec 15 video is sponsored by SpaceX Super Intelligence. Matt Palmer's descriptions carry a Starlink referral link and company tracking links. Jerad Hill links his free AI Kit. Brock's earlier descriptions carry a sponsor link for an image tool.</div>
+    <div class="gap-item"><strong>Scope filter applied.</strong> Left out: Grok Build news and coding content, building and publishing web apps beyond a mention, team and admin features, creator videos that compare Grok Bot with other vendors or pitch ways to make money, and Jerad Hill's videos about another assistant.</div>
+    <div class="gap-item"><strong>Three-item cap.</strong> Applied to @bot, the changelog, the docs, Matt Palmer and Jerad Hill. Extra items are listed under each card.</div>
+  </div>
+
+</div>
+
+</body>
+</html>
